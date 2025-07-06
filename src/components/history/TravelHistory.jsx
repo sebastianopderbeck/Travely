@@ -21,7 +21,7 @@ const formatDate = (date) => {
 const TravelHistory = () => {
   const { data: travels, isLoading } = useGetTravelsQuery();
   const [deleteTravel] = useDeleteTravelMutation();
-  const [view, setView] = useState('list'); // 'list' o 'grid'
+  const [view, setView] = useState('grid'); // 'list' o 'grid'
 
   const handleDelete = async (id) => {
     try {
@@ -46,30 +46,7 @@ const TravelHistory = () => {
 
   return (
     <Box>
-      <Box display="flex" alignItems="center" justifyContent="space-between" mb={2}>
-        <Typography 
-          variant="h6" 
-          gutterBottom 
-          sx={{ 
-            fontWeight: 600,
-            color: 'primary.main',
-            position: 'relative',
-            textAlign: 'center',
-            '&:after': {
-              content: '""',
-              position: 'absolute',
-              bottom: -8,
-              left: '50%',
-              transform: 'translateX(-50%)',
-              width: 50,
-              height: 3,
-              backgroundColor: 'primary.main',
-              borderRadius: 1,
-            },
-          }}
-        >
-          Historial de Viajes
-        </Typography>
+      <Box display="flex" alignItems="center" justifyContent="flex-end" mb={2}>
         <Box>
           <IconButton onClick={() => setView('list')} color={view === 'list' ? 'primary' : 'default'}>
             <ListIcon />
