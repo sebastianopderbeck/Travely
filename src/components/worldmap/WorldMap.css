@@ -28,7 +28,6 @@
 /* Efectos de hover para los países */
 .rsm-geography:hover {
   fill: #F5F5F5 !important;
-  cursor: pointer;
   transition: fill 0.3s ease;
 }
 

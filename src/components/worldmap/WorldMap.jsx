@@ -12,16 +12,12 @@ import {
 import { useGetTravelsQuery } from '../../services/travelApi';
 import { getCityNameFromIATA, getCoordinatesFromIATA, getCountryCodeFromIATA, getCountryNameFromCode } from '../../utils/iataToCountryCode';
 import './WorldMap.css';
-import ImageGallery from '../history/ImageGallery';
 
 const WorldMap = () => {
   const [position, setPosition] = useState({ coordinates: [0, 0], zoom: 1 });
   const [isDragging, setIsDragging] = useState(false);
   const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
   const { data: travels = [], isLoading } = useGetTravelsQuery();
-  const [selectedCountry, setSelectedCountry] = useState(null);
-  const [galleryOpen, setGalleryOpen] = useState(false);
-  const [galleryImages, setGalleryImages] = useState([]);
 
   const handleZoomIn = () => {
     setPosition(prev => ({
@@ -193,19 +189,6 @@ const WorldMap = () => {
                       },
                       pressed: { outline: 'none' },
                     }}
-                    onClick={() => {
-                      setSelectedCountry(countryName);
-                      // Filtrar imágenes de los viajes relacionados con ese país
-                      const images = travels
-                        .filter(travel => {
-                          const originCountry = getCountryNameFromCode(getCountryCodeFromIATA(travel.origin.iata));
-                          const destCountry = getCountryNameFromCode(getCountryCodeFromIATA(travel.destination.iata));
-                          return originCountry === countryName || destCountry === countryName;
-                        })
-                        .flatMap(travel => travel.images || []);
-                      setGalleryImages(images);
-                      setGalleryOpen(true);
-                    }}
                   />
                 );
               })
@@ -338,14 +321,6 @@ const WorldMap = () => {
             {position.zoom !== 1 && ` • Zoom: ${Math.round(position.zoom * 100)}%`}
           </Typography>
         </Box>
-
-        {/* Galería de fotos por país */}
-        <ImageGallery
-          open={galleryOpen}
-          images={galleryImages}
-          onClose={() => setGalleryOpen(false)}
-          travelId={null} // Para galería de país, no tenemos un travelId específico
-        />
       </Box>
   );
 };
