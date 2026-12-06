@@ -47,6 +47,7 @@ Travely/
 │   └── features.json       TopoJSON world map used by the World map screen
 ├── server/
 │   ├── server.js           Express app: middleware, routes, static /uploads, MongoDB connection
+│   ├── config/.env.example Environment template; copy it to server/config/.env
 │   ├── controllers/        Handlers for trips, stats, flight lookup, trip images and wishes
 │   ├── middleware/         Multer disk storage for image uploads
 │   ├── models/             Mongoose schemas: Travel and Wish
@@ -83,27 +84,21 @@ Travely/
    npm install
    ```
 
-2. Configure the server. The server loads its environment from `server/config/.env`, not from a `.env` file in the project root. There is no `.env.example`; create the file yourself (it is ignored by git):
+2. Configure the server. The server loads its environment from `server/config/.env`, not from a `.env` file in the project root. Copy the example (the copy is ignored by git) and set your Aviationstack key in it:
 
    ```bash
-   mkdir -p server/config
-   ```
-
-   ```env
-   MONGODB_URI=mongodb://localhost:27017/travel-tracker
-   PORT=3001
+   cp server/config/.env.example server/config/.env
    ```
 
    | Variable | Required | Description |
    | --- | --- | --- |
+   | `AVIATIONSTACK_API_KEY` | Yes, for flight search | Your Aviationstack access key. Without it, `/api/flight-info` answers 500 with "Falta configurar AVIATIONSTACK_API_KEY en server/config/.env" (the key is missing). |
    | `MONGODB_URI` | No | MongoDB connection string. Defaults to `mongodb://localhost:27017/travel-tracker`. |
    | `PORT` | No | Port for the Express API. Defaults to `3001`. The Vite proxy and the wishlist client are hardcoded to port 3001, so change them too if you change this. |
 
-3. Set your Aviationstack key. The server does not read the key from an environment variable: it is set as `access_key` in the `getFlightInfo` handler in `server/controllers/travelController.js`. Replace that value with your own key.
+3. Start MongoDB if you use a local instance.
 
-4. Start MongoDB if you use a local instance.
-
-5. Start the frontend and the API together from the project root:
+4. Start the frontend and the API together from the project root:
 
    ```bash
    npm run dev

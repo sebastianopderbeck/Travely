@@ -178,10 +178,15 @@ export const getFlightInfo = async (req, res) => {
       return res.json(cachedData.data);
     }
 
+    const apiKey = process.env.AVIATIONSTACK_API_KEY;
+    if (!apiKey) {
+      return res.status(500).json({ error: 'Falta configurar AVIATIONSTACK_API_KEY en server/config/.env' });
+    }
+
     // Obtener información del vuelo desde Aviationstack
     const response = await axios.get('http://api.aviationstack.com/v1/flights', {
       params: {
-        access_key: "***REMOVED***",
+        access_key: apiKey,
         dep_iata: origin.toUpperCase(),
         arr_iata: destination.toUpperCase(),
         limit: 1
