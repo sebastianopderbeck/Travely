@@ -65,7 +65,7 @@ Travely/
 │   │   ├── travels/        Dashboard and wishlist (TravelForm and TravelList are not rendered)
 │   │   └── worldmap/       World map screen
 │   └── utils/              IATA lookups: country code, city name and coordinates
-└── uploads/                Images uploaded through the app
+└── uploads/                Images uploaded through the app (ignored by git; only .gitkeep is tracked)
 ```
 
 ## Requirements
@@ -168,7 +168,7 @@ All endpoints are served by Express (port 3001 by default). The `/api` endpoints
 - **Deleting a photo fails.** The gallery sends `DELETE /api/travels/:id/image`, but the server registers `DELETE /api/:id/image`, so the request returns 404 and the gallery restores the photo. The server route also never deletes the file from disk.
 - **Some screens refresh late.** Uploaded photos show as a local preview and only reach the gallery once the trips are fetched again (for example, after a reload). Cache tags are inconsistent (`Travels` and `Travel`), so the history may still show a deleted trip, and the dashboard may miss a new trip until its data is fetched again.
 - **No upload validation on the server.** Multer accepts any file type and size; only the browser file picker is limited to images.
-- **Uploaded photos are committed.** `uploads/` is not in `.gitignore`.
+- **Uploaded photos stay on your machine.** `uploads/` is ignored by git, so back it up yourself if you care about the photos.
 - **Uploads only work in development.** The frontend loads images from `/uploads/...` on its own origin. The Vite dev server serves them from the project root, but a static build or `vite preview` does not, and only `/api` is proxied.
 - **The server logs `MONGODB_URI` on startup**, including any credentials in the connection string.
 - **The flight cache is in memory**, so it is lost when the server restarts.
