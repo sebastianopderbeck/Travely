@@ -1,5 +1,6 @@
 import axios from 'axios';
 import Travel from '../models/Travel.js';
+import { findAirportLocation } from '../domain/airportLocation.js';
 
 // Cache para almacenar las respuestas de la API
 const flightCache = new Map();
@@ -211,18 +212,21 @@ export const getFlightInfo = async (req, res) => {
     // Estimar la distancia basada en la duración (asumiendo una velocidad promedio de 800 km/h)
     const distance = Math.round(durationHours * 800);
 
+    const [originLocation, destinationLocation] = await Promise.all([
+      findAirportLocation(flight.departure.iata),
+      findAirportLocation(flight.arrival.iata)
+    ]);
+
     const flightData = {
       origin: {
         iata: flight.departure.iata,
         name: flight.departure.airport,
-        city: flight.departure.timezone.split('/')[1].replace('_', ' '),
-        country: flight.departure.timezone.split('/')[0]
+        ...originLocation
       },
       destination: {
         iata: flight.arrival.iata,
         name: flight.arrival.airport,
-        city: flight.arrival.timezone.split('/')[1].replace('_', ' '),
-        country: flight.arrival.timezone.split('/')[0]
+        ...destinationLocation
       },
       flight: {
         airline: flight.airline.name,
