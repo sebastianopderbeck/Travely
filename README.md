@@ -187,4 +187,4 @@ Contributions are welcome. Please open an issue first to discuss the change you 
 
 ## License
 
-This project is licensed under the MIT License.
+Released under the [MIT License](LICENSE).
