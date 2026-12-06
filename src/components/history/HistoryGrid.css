@@ -28,13 +28,6 @@
   box-shadow: 0 4px 24px rgba(0,0,0,0.13);
 }
 
-.history-card-img {
-  width: 100%;
-  height: 140px;
-  background: linear-gradient(135deg, #e0e0e0 60%, #bdbdbd 100%);
-  display: block;
-}
-
 .history-card-info {
   padding: 16px 14px 12px 14px;
   display: flex;
@@ -53,16 +46,3 @@
   display: flex;
   gap: 8px;
 }
-
-.history-card-info-flex {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.history-card-upload-btn {
-  align-self: center;
-  margin-left: 10px;
-} 
