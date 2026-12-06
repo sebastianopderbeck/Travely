@@ -26,9 +26,9 @@ The frontend is a React + Vite app and the backend is an Express API. The user i
 | --- | --- |
 | Frontend | React 18, Vite 5, Material UI 5 and MUI icons, Emotion, MUI X Date Pickers (the date range picker comes from `@mui/x-date-pickers-pro`), date-fns 2, react-simple-maps 3 |
 | State and data fetching | Redux Toolkit 2 with RTK Query, React Redux, axios |
-| Backend | Node.js, Express 4, Mongoose 8 (MongoDB), dotenv, cors, axios |
+| Backend | Node.js, Express 4, Mongoose 8 (MongoDB), dotenv, cors, axios, [airport-data-js](https://github.com/aashishvanand/airport-data-js) for airport city and country |
 | External services | [Aviationstack](https://aviationstack.com/) flights API (server side), [Flags API](https://flagsapi.com/) for flag images (client side) |
-| Tooling | concurrently, nodemon, ESLint 8 |
+| Tooling | concurrently, nodemon, ESLint 8, Node.js test runner |
 
 `react-router-dom` is listed as a dependency but is not used: navigation between sections is local state in `App.jsx`.
 
@@ -49,6 +49,7 @@ Travely/
 │   ├── server.js           Express app: middleware, routes, MongoDB connection
 │   ├── config/.env.example Environment template; copy it to server/config/.env
 │   ├── controllers/        Handlers for trips, stats, flight lookup and wishes
+│   ├── domain/             Airport city and country lookup, with its tests
 │   ├── models/             Mongoose schemas: Travel and Wish
 │   └── routes/             Express routers mounted under /api
 ├── src/
@@ -120,6 +121,7 @@ Travely/
 | `npm run build` | Builds the frontend into `dist/`. The server is not bundled. |
 | `npm run preview` | Serves the frontend build locally with Vite. |
 | `npm run lint` | Runs ESLint on `.js` and `.jsx` files. See the notes below. |
+| `npm test` | Runs the server tests (`server/**/*.test.js`) with the Node.js test runner. |
 
 There is no `start` script.
 
@@ -136,7 +138,7 @@ All endpoints are served by Express (port 3001 by default). The endpoints use JS
 | `DELETE` | `/api/travels/:id` | Deletes a trip. |
 | `DELETE` | `/api/travels` | Deletes all trips. |
 | `GET` | `/api/travels/stats` | Returns `totalDistance`, `totalFlights`, `totalFlightHours`, `averageDistance`, `uniqueCitiesCount` and `citiesVisits` (visit count per IATA code). |
-| `GET` | `/api/flight-info?origin=EZE&destination=BCN` | Looks up one flight on the route in Aviationstack and returns origin, destination, flight details (airline, flight number, status, scheduled times), `estimatedFlightTime` in hours and `distance` in km. |
+| `GET` | `/api/flight-info?origin=EZE&destination=BCN` | Looks up one flight on the route in Aviationstack and returns origin and destination (`iata`, `name`, `city`, `country`; city and country come from the airport dataset, or `null` for an unknown airport), flight details (airline, flight number, status, scheduled times), `estimatedFlightTime` in hours and `distance` in km. |
 
 ### Wishes
 
@@ -155,7 +157,7 @@ All endpoints are served by Express (port 3001 by default). The endpoints use JS
 ## Known limitations and notes
 
 - **Flight data is an estimate.** The server takes the first flight Aviationstack returns for the route, computes the duration from its scheduled departure and arrival, and estimates the distance as the duration multiplied by 800 km/h. It is not live flight tracking.
-- **The `country` field is not a country.** It is the first part of the airport's timezone (for example `Europe` or `America`).
+- **Trips saved before the airport dataset** have the first part of the airport's timezone in `country` (for example `Europe` or `America`). New trips get the English country name.
 - **Map, flags and city names cover 31 airports only.** They rely on the static lookup tables in `src/utils/iataToCountryCode.js`; trips to other airports do not show on the map or get a flag. City names in those tables are in Spanish.
 - **Some screens refresh late.** Cache tags are inconsistent (`Travels` and `Travel`), so the history may still show a deleted trip, and the dashboard may miss a new trip until its data is fetched again.
 - **The server logs `MONGODB_URI` on startup**, including any credentials in the connection string.
@@ -171,3 +173,5 @@ Contributions are welcome. Please open an issue first to discuss the change you 
 ## License
 
 Released under the [MIT License](LICENSE).
+
+Airport city and country data come from [airport-data-js](https://github.com/aashishvanand/airport-data-js), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
