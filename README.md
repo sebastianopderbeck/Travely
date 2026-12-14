@@ -2,6 +2,8 @@
 
 A personal flight log: look up a route, save your trips, and see them as stats and on a world map.
 
+![Travely world map with sample data](docs/screenshot.png)
+
 ## Overview
 
 Travely is a single-user web app for keeping track of the flights you have taken. You enter the origin and destination IATA codes, the backend asks Aviationstack for a flight on that route to get its scheduled duration and an estimated distance, and you save it with your travel dates. Trips are stored in MongoDB and shown as a history (list or grid), a stats dashboard, and a world map of visited countries. A separate wishlist keeps the destinations you want to visit next.
